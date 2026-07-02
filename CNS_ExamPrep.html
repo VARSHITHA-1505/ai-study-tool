@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CNS Exam Prep 🔐 | Cryptography & Network Security</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+  /* Priority tiers */
+  --p1: #e84118; --p1-bg: #fff0ee; --p1-border: #ffcbc2;
+  --p2: #e67e22; --p2-bg: #fff6ee; --p2-border: #ffd9b4;
+  --p3: #f1c40f; --p3-bg: #fffce8; --p3-border: #ffe680;
+  --p4: #27ae60; --p4-bg: #edfaf3; --p4-border: #b2f0cc;
+
+  /* Unit colors */
+  --u1: #6c5ce7; --u1-bg: #f5f3ff;
+  --u2: #0097a7; --u2-bg: #e0f7fa;
+  --u3: #e84118; --u3-bg: #fff0ee;
+  --u4: #2196f3; --u4-bg: #e3f2fd;
+  --u5: #8e44ad; --u5-bg: #f3e5f5;
+  --u6: #00897b; --u6-bg: #e0f2f1;
+  --u7: #c0392b; --u7-bg: #fce4e4;
+
+  --text: #2d3436;
+  --muted: #636e72;
+  --white: #ffffff;
+  --bg: #f0f2f8;
+  --card: #ffffff;
+  --radius: 16px;
+  --shadow: 0 4px 20px rgba(0,0,0,0.08);
+  --shadow-hover: 0 8px 32px rgba(0,0,0,0.14);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  font-size: 15px;
+}
+
+/* ===== HERO ===== */
+.hero {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 30%, #0f3460 60%, #533483 85%, #e94560 100%);
+  color: white;
+  text-align: center;
+  padding: 52px 20px 64px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-lock {
+  font-size: 3rem;
+  margin-bottom: 12px;
+  display: block;
+  position: relative;
+  filter: drop-shadow(0 0 20px rgba(233,69,96,0.6));
+  animation: pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { filter: drop-shadow(0 0 10px rgba(233,69,96,0.4)); }
+  50% { filter: drop-shadow(0 0 28px rgba(233,69,96,0.9)); }
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  border: 1.5px solid rgba(255,255,255,0.3);
+  border-radius: 100px;
+  padding: 6px 18px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  backdrop-filter: blur(8px);
+  position: relative;
+}
+.hero h1 {
+  font-size: clamp(1.9rem, 6vw, 3.2rem);
+  font-weight: 900;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  position: relative;
+  letter-spacing: -0.5px;
+}
+.hero-sub {
+  font-size: clamp(0.9rem, 3vw, 1.05rem);
+  opacity: 0.85;
+  max-width: 580px;
+  margin: 0 auto 28px;
+  position: relative;
+  font-weight: 600;
+}
+.exam-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+}
+.pill {
+  background: rgba(255,255,255,0.15);
+  border: 1.5px solid rgba(255,255,255,0.28);
+  border-radius: 100px;
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+}
+
+/* ===== SEARCH ===== */
+.search-bar {
+  padding: 12px 16px;
+  background: white;
+  border-bottom: 2px solid #eee;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.search-bar input {
+  flex: 1;
+  border: 2px solid #e0e0e0;
+  border-radius: 100px;
+  padding: 10px 18px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search-bar input:focus { border-color: #0f3460; }
+.search-bar span { font-size: 20px; }
+
+/* ===== STICKY NAV ===== */
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(14px);
+  border-bottom: 2px solid #e8e8e8;
+  padding: 10px 16px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.sticky-nav::-webkit-scrollbar { display: none; }
+.nav-btn {
+  white-space: nowrap;
+  padding: 7px 15px;
+  border-radius: 100px;
+  border: 2px solid transparent;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: #f1f3f5;
+  color: var(--muted);
+}
+.nav-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.nav-btn.np1 { background: var(--p1); color: white; }
+.nav-btn.np2 { background: var(--p2); color: white; }
+.nav-btn.np3 { background: var(--p3); color: #2d3436; }
+.nav-btn.np4 { background: var(--p4); color: white; }
+.nav-btn.nu1 { background: var(--u1); color: white; }
+.nav-btn.nu2 { background: var(--u2); color: white; }
+.nav-btn.nu3 { background: var(--u3); color: white; }
+.nav-btn.nu4 { background: var(--u4); color: white; }
+.nav-btn.nu5 { background: var(--u5); color: white; }
+.nav-btn.nu6 { background: var(--u6); color: white; }
+.nav-btn.nu7 { background: var(--u7); color: white; }
+
+/* ===== CONTAINER ===== */
+.container { max-width: 940px; margin: 0 auto; padding: 28px 16px 72px; }
+
+/* ===== SECTION HEADERS ===== */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 40px 0 20px;
+}
+.section-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+.section-title { flex: 1; }
+.section-title h2 { font-size: 1.45rem; font-weight: 900; margin-bottom: 2px; }
+.section-title p { font-size: 13px; color: var(--muted); font-weight: 600; }
+
+/* ===== PRIORITY BANNERS ===== */
+.priority-banner {
+  border-radius: 14px;
+  padding: 15px 20px;
+  margin-bottom: 20px;
+  font-weight: 800;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-left: 6px solid;
+}
+.priority-banner.p1 { background: var(--p1-bg); border-color: var(--p1); color: var(--p1); }
+.priority-banner.p2 { background: var(--p2-bg); border-color: var(--p2); color: var(--p2); }
+.priority-banner.p3 { background: var(--p3-bg); border-color: var(--p3); color: #b8860b; }
+.priority-banner.p4 { background: var(--p4-bg); border-color: var(--p4); color: var(--p4); }
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+  overflow: hidden;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+
+.card-header {
+  padding: 16px 20px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+.card-header h3 {
+  flex: 1;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.card-emoji { font-size: 20px; flex-shrink: 0; }
+.expand-icon {
+  font-size: 16px;
+  transition: transform 0.3s;
+  color: var(--muted);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.card.open .expand-icon { transform: rotate(180deg); }
+
+.card-body {
+  display: none;
+  padding: 16px 22px 22px;
+  border-top: 1.5px solid #f0f0f0;
+}
+.card.open .card-body { display: block; }
+
+/* Unit left borders */
+.u1 .card-header { border-left: 5px solid var(--u1); }
+.u2 .card-header { border-left: 5px solid var(--u2); }
+.u3 .card-header { border-left: 5px solid var(--u3); }
+.u4 .card-header { border-left: 5px solid var(--u4); }
+.u5 .card-header { border-left: 5px solid var(--u5); }
+.u6 .card-header { border-left: 5px solid var(--u6); }
+.u7 .card-header { border-left: 5px solid var(--u7); }
+
+/* ===== ANSWER CONTENT ===== */
+.answer { font-size: 14.5px; line-height: 1.8; }
+.answer p { margin-bottom: 10px; }
+.answer strong { color: var(--text); font-weight: 800; }
+
+.def-box {
+  background: linear-gradient(135deg, #f0f4ff, #e8f0fe);
+  border-left: 4px solid #0f3460;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 12px 0;
+  font-size: 14px;
+  font-style: italic;
+  color: #1a1a2e;
+}
+
+.point-list { list-style: none; padding: 0; margin: 10px 0; }
+.point-list li {
+  padding: 7px 0 7px 26px;
+  position: relative;
+  font-size: 14px;
+  line-height: 1.65;
+  border-bottom: 1px solid #f5f5f5;
+}
+.point-list li:last-child { border-bottom: none; }
+.point-list li::before {
+  content: '▸';
+  position: absolute;
+  left: 6px;
+  color: #0f3460;
+  font-weight: 900;
+}
+
+/* ===== TABLE ===== */
+.table-wrap { overflow-x: auto; margin: 14px 0; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th {
+  background: linear-gradient(135deg, #1a1a2e, #0f3460);
+  color: white;
+  padding: 11px 14px;
+  text-align: left;
+  font-weight: 700;
+}
+td { padding: 9px 14px; border-bottom: 1px solid #eee; vertical-align: top; }
+tr:nth-child(even) td { background: #fafbff; }
+tr:hover td { background: #eef2ff; }
+
+/* ===== CODE / DIAGRAM BLOCKS ===== */
+.diagram {
+  background: #1a1a2e;
+  color: #dfe6e9;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 14px 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  line-height: 1.9;
+  overflow-x: auto;
+  white-space: pre;
+}
+.diagram .kw { color: #a29bfe; font-weight: 700; }
+.diagram .str { color: #55efc4; }
+.diagram .num { color: #fdcb6e; }
+.diagram .cm { color: #636e72; }
+.diagram .arrow { color: #e94560; }
+.diagram .label { color: #74b9ff; }
+
+/* ===== TAGS ===== */
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 100px;
+  font-size: 11.5px;
+  font-weight: 700;
+  margin: 2px;
+}
+.tag-red { background: #ffecec; color: #e84118; border: 1px solid #ffc9c9; }
+.tag-green { background: #edfaf6; color: #00b894; border: 1px solid #c0f0e0; }
+.tag-blue { background: #eaf4ff; color: #0984e3; border: 1px solid #c0e0ff; }
+.tag-purple { background: #f5f3ff; color: #6c5ce7; border: 1px solid #d5ceff; }
+.tag-orange { background: #fff4ee; color: #e17055; border: 1px solid #ffd5c2; }
+.tag-dark { background: #2d3436; color: #fff; border: 1px solid #555; }
+.tag-teal { background: #e0f7fa; color: #00838f; border: 1px solid #b2ebf2; }
+
+/* ===== TIP BOX ===== */
+.tip-box {
+  background: linear-gradient(135deg, #fff9db, #fff3cc);
+  border: 1.5px solid #ffd43b;
+  border-radius: 12px;
+  padding: 13px 17px;
+  margin: 13px 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.tip-box::before { content: '💡 '; }
+
+.warn-box {
+  background: linear-gradient(135deg, #fff0ee, #ffe8e5);
+  border: 1.5px solid #ff7675;
+  border-radius: 12px;
+  padding: 13px 17px;
+  margin: 13px 0;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.warn-box::before { content: '🔥 EXAM ALERT: '; color: #e84118; }
+
+.num-box {
+  background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+  border: 1.5px solid #81c784;
+  border-radius: 12px;
+  padding: 13px 17px;
+  margin: 13px 0;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.num-box::before { content: '🔢 NUMERICAL: '; color: #2e7d32; font-weight: 800; }
+
+/* ===== MARKS BADGE ===== */
+.marks { float: right; background: #fdcb6e; color: #2d3436; border-radius: 100px; padding: 2px 10px; font-size: 11px; font-weight: 800; }
+.marks-red { float: right; background: #e84118; color: white; border-radius: 100px; padding: 2px 10px; font-size: 11px; font-weight: 800; }
+
+/* ===== TWO COL ===== */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+@media(max-width: 580px) { .two-col { grid-template-columns: 1fr; } }
+.mini-card {
+  background: #f8f9fc;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+}
+.mini-card h4 { font-size: 13px; font-weight: 800; margin-bottom: 6px; }
+
+.vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+@media(max-width: 500px) { .vs-grid { grid-template-columns: 1fr; } }
+.vs-card { border-radius: 12px; padding: 14px 16px; font-size: 13.5px; }
+.vs-card h4 { font-weight: 800; margin-bottom: 8px; font-size: 14px; }
+.vs-card ul { padding-left: 16px; }
+.vs-card ul li { margin-bottom: 5px; }
+
+/* ===== FREQUENCY METER ===== */
+.freq-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0;
+  font-size: 13px;
+}
+.freq-fill {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #0f3460, #e94560);
+}
+.freq-label { min-width: 120px; font-weight: 700; color: var(--text); font-size: 13px; }
+.freq-count { font-weight: 800; color: #e84118; font-size: 13px; min-width: 40px; }
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  padding: 36px 20px;
+  background: linear-gradient(135deg, #1a1a2e, #0f3460);
+  color: #b2bec3;
+  font-size: 13px;
+  font-weight: 600;
+}
+.footer span { color: #e94560; }
+
+/* ===== SCROLL TO TOP ===== */
+#top-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 20px;
+  background: linear-gradient(135deg, #0f3460, #e94560);
+  color: white;
+  border: none;
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(233,69,96,0.45);
+  z-index: 999;
+  display: none;
+  align-items: center; justify-content: center;
+  transition: transform 0.2s;
+}
+#top-btn:hover { transform: scale(1.12); }
+#top-btn.visible { display: flex; }
+
+/* Search highlight */
+.card.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-lock">🔐</span>
+  <div class="hero-badge">📚 EXAM PREP GUIDE</div>
+  <h1>CNS Master Notes</h1>
+  <p class="hero-sub">Cryptography &amp; Network Security — All 7 Units, Tier-wise Questions, Numerical Problems &amp; Exam Patterns from 10 PYQs (2006–2025)</p>
+  <div class="exam-pills">
+    <span class="pill">📅 Papers: 2006–2025</span>
+    <span class="pill">🎯 70 Marks | 3 Hours</span>
+    <span class="pill">📖 07BENG-3250/3236/3225/3210</span>
+    <span class="pill">🗂 10 PYP Papers Analysed</span>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-bar">
+  <span>🔍</span>
+  <input type="text" id="searchInput" placeholder="Search any topic — RSA, Firewall, Kerberos, AES, Malware..." oninput="searchCards()">
+</div>
+
+<!-- STICKY NAV -->
+<div class="sticky-nav">
+  <button class="nav-btn np1" onclick="goTo('tier1')">🔴 Tier 1 — Must</button>
+  <button class="nav-btn np2" onclick="goTo('tier2')">🟠 Tier 2 — Likely</button>
+  <button class="nav-btn np3" onclick="goTo('tier3')">🟡 Tier 3 — Occasional</button>
+  <button class="nav-btn np4" onclick="goTo('tier4')">🟢 Tier 4 — Rare</button>
+  <button class="nav-btn nu1" onclick="goTo('unit1')">U1: Cryptography</button>
+  <button class="nav-btn nu2" onclick="goTo('unit2')">U2: Access Control</button>
+  <button class="nav-btn nu3" onclick="goTo('unit3')">U3: Malware &amp; Attacks</button>
+  <button class="nav-btn nu4" onclick="goTo('unit4')">U4: IDS &amp; Firewalls</button>
+  <button class="nav-btn nu5" onclick="goTo('unit5')">U5: Buffer Overflow</button>
+  <button class="nav-btn nu6" onclick="goTo('unit6')">U6: Sym Encryption</button>
+  <button class="nav-btn nu7" onclick="goTo('unit7')">U7: Internet Security</button>
+</div>
+
+<div class="container">
+
+<!-- ===================== EXAM FORMAT ===================== -->
+<div class="section-header">
+  <div class="section-icon" style="background:#e8f0fe;">📋</div>
+  <div class="section-title">
+    <h2>Exam Format & Pattern</h2>
+    <p>Consistent across all 10 papers (2006–2025)</p>
+  </div>
+</div>
+
+<div class="card" onclick="toggleCard(this)" style="background:linear-gradient(135deg,#1a1a2e,#0f3460);color:white;">
+  <div class="card-header" style="border-left:5px solid #e94560;">
+    <span class="card-emoji">📋</span>
+    <h3 style="color:white;">Exam Structure — Read This First!</h3>
+    <span class="expand-icon" style="color:#aaa;">▼</span>
+  </div>
+  <div class="card-body" style="border-top:1px solid rgba(255,255,255,0.1);">
+    <div class="two-col">
+      <div class="mini-card" style="background:rgba(255,255,255,0.08);color:white;">
+        <h4 style="color:#fdcb6e;">Q1 — Compulsory (14 marks)</h4>
+        <ul class="point-list" style="color:#dfe6e9;">
+          <li style="border-color:rgba(255,255,255,0.1);">7 short notes (a to g)</li>
+          <li style="border-color:rgba(255,255,255,0.1);">2 marks each</li>
+          <li style="border-color:rgba(255,255,255,0.1);">Total = 14 marks</li>
+          <li style="border-color:rgba(255,255,255,0.1);">Must attempt ALL 7</li>
+        </ul>
+      </div>
+      <div class="mini-card" style="background:rgba(255,255,255,0.08);color:white;">
+        <h4 style="color:#55efc4;">Q2–Q8 (56 marks)</h4>
+        <ul class="point-list" style="color:#dfe6e9;">
+          <li style="border-color:rgba(255,255,255,0.1);">Answer any FOUR questions</li>
+          <li style="border-color:rgba(255,255,255,0.1);">14 marks each</li>
+          <li style="border-color:rgba(255,255,255,0.1);">Each has part a + b (7+7)</li>
+          <li style="border-color:rgba(255,255,255,0.1);">Total = 56 marks</li>
+        </ul>
+      </div>
+    </div>
+    <div style="background:rgba(233,69,96,0.15);border:1.5px solid rgba(233,69,96,0.4);border-radius:10px;padding:12px 16px;margin-top:12px;color:#ffc0c0;font-weight:700;font-size:13.5px;">
+      🔥 Grand Total = 14 + 56 = <strong style="color:white;font-size:1.1em;">70 Marks</strong> &nbsp;|&nbsp; ⏱ Time: <strong style="color:white;">3 Hours</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TIER 1 ===================== -->
+<div id="tier1"></div>
+<div class="section-header">
+  <div class="section-icon" style="background:#fff0ee;font-size:26px;">🔴</div>
+  <div class="section-title">
+    <h2 style="color:var(--p1);">Tier 1 — MUST STUDY</h2>
+    <p>Appears in 9–10 out of 10 papers. These are guaranteed questions.</p>
+  </div>
+</div>
+
+<div class="priority-banner p1">🔴 TIER 1: APPEARS IN EVERY PAPER (9–10/10) — These WILL come. No excuses.</div>
+
+<!-- Tier 1: Frequency Table -->
+<div class="card u1" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">📊</span>
+    <h3>Tier 1 Topic Frequency Chart <span class="marks-red">Must Know</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <p style="font-weight:700;margin-bottom:14px;">All topics below appear in 9–10 out of 10 previous year papers:</p>
+      <div class="freq-bar"><span class="freq-label">🔥 Firewalls</span><div class="freq-fill" style="width:200px;"></div><span class="freq-count">10/10</span></div>
+      <div class="freq-bar"><span class="freq-label">✍️ Digital Signature</span><div class="freq-fill" style="width:200px;"></div><span class="freq-count">10/10</span></div>
+      <div class="freq-bar"><span class="freq-label">🔑 Sym vs Asym</span><div class="freq-fill" style="width:180px;"></div><span class="freq-count">9/10</span></div>
+      <div class="freq-bar"><span class="freq-label">🕵️ IDS</span><div class="freq-fill" style="width:180px;"></div><span class="freq-count">9/10</span></div>
+      <div class="freq-bar"><span class="freq-label">💥 DoS/DDoS</span><div class="freq-fill" style="width:180px;"></div><span class="freq-count">9/10</span></div>
+      <div class="freq-bar"><span class="freq-label">🔢 RSA Algorithm</span><div class="freq-fill" style="width:180px;"></div><span class="freq-count">9/10</span></div>
+      <div class="freq-bar"><span class="freq-label">🦠 Malware/Virus</span><div class="freq-fill" style="width:180px;"></div><span class="freq-count">9/10</span></div>
+      <div class="freq-bar"><span class="freq-label">🎫 Kerberos</span><div class="freq-fill" style="width:160px;"></div><span class="freq-count">8/10</span></div>
+      <div class="freq-bar"><span class="freq-label">#️⃣ Hash / SHA / HMAC</span><div class="freq-fill" style="width:160px;"></div><span class="freq-count">8/10</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Tier 1: Firewalls -->
+<div class="card u4" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">🧱</span>
+    <h3>Firewalls — Types, Characteristics, Design <span class="marks-red">10/10 Papers</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <div class="def-box">A <strong>Firewall</strong> is a network security system that monitors and controls incoming and outgoing network traffic based on predetermined security rules. It establishes a barrier between a trusted internal network and untrusted external networks (like the Internet).</div>
+      <strong>Characteristics of a Firewall:</strong>
+      <ul class="point-list">
+        <li>All traffic from inside to outside, and vice versa, must pass through the firewall</li>
+        <li>Only authorized traffic (as defined by the local security policy) is allowed to pass</li>
+        <li>The firewall itself is immune to penetration — uses a hardened/trusted system</li>
+        <li>Provides a single choke point to impose security and audit access</li>
+        <li>Can perform logging and audit functions to track suspicious activity</li>
+      </ul>
+
+      <strong>Types of Firewalls:</strong>
+      <div class="two-col">
+        <div class="mini-card">
+          <h4 style="color:#2196f3;">1. Packet Filtering Firewall</h4>
+          <ul class="point-list">
+            <li>Operates at Network Layer (Layer 3)</li>
+            <li>Examines each packet: source IP, dest IP, port, protocol</li>
+            <li>Fast but no stateful tracking</li>
+            <li>Cannot detect application-layer attacks</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4 style="color:#00897b;">2. Stateful Inspection Firewall</h4>
+          <ul class="point-list">
+            <li>Tracks state of network connections</li>
+            <li>Maintains state table for TCP sessions</li>
+            <li>More secure than packet filtering</li>
+            <li>Allows only packets that match known connections</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4 style="color:#8e44ad;">3. Application-Level Gateway (Proxy)</h4>
+          <ul class="point-list">
+            <li>Acts as relay for application-level traffic</li>
+            <li>Works at Application Layer (Layer 7)</li>
+            <li>Can inspect HTTP, FTP, SMTP content</li>
+            <li>Higher security but slower performance</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4 style="color:#c0392b;">4. Circuit-Level Gateway</h4>
+          <ul class="point-list">
+            <li>Works at Session Layer</li>
+            <li>Validates TCP handshake</li>
+            <li>Once connection is established, packets flow freely</li>
+            <li>Used in conjunction with application-level gateways</li>
+          </ul>
+        </div>
+      </div>
+
+      <strong>Firewall Configurations:</strong>
+      <ul class="point-list">
+        <li><strong>Screened Host Firewall (Single-homed):</strong> Router filters packets + bastion host provides proxy — single layer</li>
+        <li><strong>Screened Host Firewall (Dual-homed):</strong> Bastion host with two NICs — physically separates internal and external networks</li>
+        <li><strong>Screened Subnet Firewall (DMZ):</strong> Two packet-filtering routers + bastion host in DMZ. Most secure configuration. External router blocks some attacks; DMZ hosts public services; internal router protects internal network.</li>
+      </ul>
+      <div class="diagram">
+Internet ──→ [<span class="kw">External Router</span>] ──→ [<span class="str">DMZ / Bastion Host</span>] ──→ [<span class="kw">Internal Router</span>] ──→ Internal Network
+                  ↓                            ↓
+            Packet Filtering           Web/Mail/DNS Servers
+                                       (Public-facing)</div>
+      <strong>Limitations of Firewalls:</strong>
+      <ul class="point-list">
+        <li>Cannot protect against attacks that bypass the firewall (e.g., dial-up modems)</li>
+        <li>Cannot fully protect against insider threats</li>
+        <li>Cannot scan encrypted traffic (SSL/TLS tunnels)</li>
+        <li>Cannot stop viruses embedded in e-mail attachments or files</li>
+      </ul>
+      <div class="tip-box">Firewall types mnemonic: <strong>P S A C</strong> = Packet, Stateful, Application, Circuit. Screened Subnet (DMZ) = MOST SECURE configuration. Always asked!</div>
+    </div>
+  </div>
+</div>
+
+<!-- Tier 1: Digital Signature -->
+<div class="card u1" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">✍️</span>
+    <h3>Digital Signature — Definition, Generation, Verification <span class="marks-red">10/10 Papers</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <div class="def-box">A <strong>Digital Signature</strong> is an electronic equivalent of a handwritten signature. It provides authentication, integrity, and non-repudiation. It is created using the sender's private key and verified using the sender's public key.</div>
+
+      <strong>Properties of Digital Signature:</strong>
+      <ul class="point-list">
+        <li><strong>Authentication:</strong> Verifies identity of sender</li>
+        <li><strong>Integrity:</strong> Ensures the message was not altered in transit</li>
+        <li><strong>Non-repudiation:</strong> Sender cannot deny sending the message</li>
+      </ul>
+
+      <strong>How Digital Signature Works:</strong>
+      <div class="diagram"><span class="cm">--- AT SENDER SIDE ---</span>
+<span class="label">Message M</span>  ──→  [<span class="kw">Hash Function</span>]  ──→  <span class="str">Message Digest H(M)</span>
+                                                         ↓
+                               [<span class="kw">Encrypt with Sender's PRIVATE Key</span>]
+                                                         ↓
+                                            <span class="num">Digital Signature S</span>
+
+<span class="label">Message M</span> + <span class="num">Signature S</span>  ──→  Sent to Receiver
+
+<span class="cm">--- AT RECEIVER SIDE ---</span>
+Received <span class="label">M</span> + <span class="num">S</span>
+        ↓                                    ↓
+[<span class="kw">Hash Function</span>]              [<span class="kw">Decrypt S with Sender's PUBLIC Key</span>]
+        ↓                                    ↓
+   <span class="str">H(M) — computed</span>              <span class="str">H(M) — extracted</span>
+        ↓__________________________↓
+              [<span class="arrow">Compare — if EQUAL → Valid ✓</span>]</div>
+
+      <strong>Digital Signature vs Authentication Protocols:</strong>
+      <div class="vs-grid">
+        <div class="vs-card" style="background:#f5f3ff;">
+          <h4 style="color:#6c5ce7;">Digital Signature</h4>
+          <ul>
+            <li>Uses asymmetric cryptography</li>
+            <li>Provides non-repudiation</li>
+            <li>Based on public-private key pair</li>
+            <li>Verified by anyone with public key</li>
+            <li>Permanent proof of origin</li>
+          </ul>
+        </div>
+        <div class="vs-card" style="background:#eaf4ff;">
+          <h4 style="color:#0984e3;">Authentication Protocol (e.g., HMAC)</h4>
+          <ul>
+            <li>Uses symmetric key (shared secret)</li>
+            <li>No non-repudiation (shared key)</li>
+            <li>Based on shared secret key</li>
+            <li>Only verified by parties with shared key</li>
+            <li>More efficient, faster</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tip-box">Sender signs with PRIVATE key → Receiver verifies with PUBLIC key. Remember: "Private to sign, Public to verify"</div>
+    </div>
+  </div>
+</div>
+
+<!-- Tier 1: RSA Algorithm -->
+<div class="card u1" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">🔢</span>
+    <h3>RSA Algorithm — Theory + Numerical Problems <span class="marks-red">9/10 Papers</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <div class="def-box"><strong>RSA (Rivest-Shamir-Adleman)</strong> is a public-key (asymmetric) encryption algorithm. Security is based on the difficulty of factoring large prime numbers. Widely used for secure data transmission and digital signatures.</div>
+
+      <strong>RSA Key Generation Steps:</strong>
+      <ul class="point-list">
+        <li><strong>Step 1:</strong> Choose two large prime numbers p and q</li>
+        <li><strong>Step 2:</strong> Compute n = p × q (modulus)</li>
+        <li><strong>Step 3:</strong> Compute Euler's totient: φ(n) = (p−1)(q−1)</li>
+        <li><strong>Step 4:</strong> Choose e such that 1 &lt; e &lt; φ(n) and gcd(e, φ(n)) = 1</li>
+        <li><strong>Step 5:</strong> Compute d = e⁻¹ mod φ(n) (d is the private key)</li>
+        <li><strong>Public Key:</strong> (e, n) &nbsp;|&nbsp; <strong>Private Key:</strong> (d, n)</li>
+      </ul>
+
+      <strong>RSA Encryption &amp; Decryption:</strong>
+      <div class="diagram"><span class="kw">Encryption:</span>  C = M^e mod n
+<span class="kw">Decryption:</span>  M = C^d mod n</div>
+
+      <div class="num-box">
+        <strong>Solved Numerical (May 2025 — P=17, q=11, e=7, M=88):</strong><br><br>
+        1. n = 17 × 11 = <strong>187</strong><br>
+        2. φ(n) = (17−1)(11−1) = 16 × 10 = <strong>160</strong><br>
+        3. e = 7 (given, verify gcd(7,160) = 1 ✓)<br>
+        4. Find d: d × 7 ≡ 1 (mod 160) → d = <strong>23</strong> (since 7 × 23 = 161 = 160 + 1)<br>
+        5. <strong>Encrypt:</strong> C = 88^7 mod 187 = <strong>11</strong><br>
+        6. <strong>Decrypt:</strong> M = 11^23 mod 187 = <strong>88</strong> ✓
+      </div>
+
+      <div class="num-box">
+        <strong>Solved Numerical (Mar 2020 — e=31, n=3599, find private key d):</strong><br><br>
+        n = 3599 = 59 × 61 (by factoring)<br>
+        φ(n) = (59−1)(61−1) = 58 × 60 = <strong>3480</strong><br>
+        Find d: d × 31 ≡ 1 (mod 3480)<br>
+        Using Extended Euclidean Algorithm → d = <strong>3031</strong>
+      </div>
+      <div class="tip-box">RSA numerical appears in ALMOST EVERY paper. Practice the steps: n → φ(n) → d → Encrypt → Decrypt. The formula d = e⁻¹ mod φ(n) uses Extended Euclidean Algorithm.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Tier 1: IDS -->
+<div class="card u4" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">🕵️</span>
+    <h3>Intrusion Detection Systems (IDS) — All Types <span class="marks-red">9/10 Papers</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <div class="def-box">An <strong>Intrusion Detection System (IDS)</strong> is a security system that monitors network traffic and system activities for malicious activities or policy violations and produces alerts. It detects but does not prevent (unlike IPS).</div>
+
+      <strong>Types of IDS:</strong>
+      <div class="two-col">
+        <div class="mini-card">
+          <h4 style="color:#2196f3;">Host-Based IDS (HIDS)</h4>
+          <ul class="point-list">
+            <li>Installed on individual host/computer</li>
+            <li>Monitors system calls, file system, logs</li>
+            <li>Detects insider attacks effectively</li>
+            <li>Cannot detect network-level attacks</li>
+            <li>Example: OSSEC, Tripwire</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4 style="color:#00897b;">Network-Based IDS (NIDS)</h4>
+          <ul class="point-list">
+            <li>Monitors network traffic at key points</li>
+            <li>Analyzes packets on the wire</li>
+            <li>Cannot see encrypted traffic</li>
+            <li>Detects network scanning, DoS attacks</li>
+            <li>Example: Snort, Suricata</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4 style="color:#8e44ad;">Distributed IDS (DIDS)</h4>
+          <ul class="point-list">
+            <li>Multiple sensors deployed across network</li>
+            <li>Central manager collects and analyzes data</li>
+            <li>Handles large-scale networks</li>
+            <li>Detects distributed attacks (DDoS)</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4 style="color:#e84118;">Adaptive IDS</h4>
+          <ul class="point-list">
+            <li>Learns normal behavior over time</li>
+            <li>Detects anomalies from the baseline</li>
+            <li>Uses machine learning techniques</li>
+            <li>Lower false positives over time</li>
+          </ul>
+        </div>
+      </div>
+
+      <strong>Detection Approaches:</strong>
+      <div class="vs-grid">
+        <div class="vs-card" style="background:#edfaf6;">
+          <h4 style="color:#00897b;">Signature-Based (Misuse Detection)</h4>
+          <ul>
+            <li>Matches patterns against known attack signatures</li>
+            <li>Low false positives for known attacks</li>
+            <li>Cannot detect new (zero-day) attacks</li>
+            <li>Requires constant signature updates</li>
+          </ul>
+        </div>
+        <div class="vs-card" style="background:#fff4ee;">
+          <h4 style="color:#e17055;">Anomaly-Based Detection</h4>
+          <ul>
+            <li>Establishes baseline of normal behavior</li>
+            <li>Detects deviations from baseline</li>
+            <li>Can detect zero-day attacks</li>
+            <li>Higher false positive rate</li>
+          </ul>
+        </div>
+      </div>
+
+      <strong>IDS vs IPS:</strong>
+      <ul class="point-list">
+        <li><strong>IDS (Intrusion Detection System):</strong> Detects and alerts — PASSIVE. Sends alerts to administrator.</li>
+        <li><strong>IPS (Intrusion Prevention System):</strong> Detects and BLOCKS — ACTIVE. Automatically drops malicious packets, blocks IP addresses.</li>
+      </ul>
+      <div class="tip-box">IDS = Detect only (passive). IPS = Detect + Block (active). Remember: "Detection is investigation; Prevention is action."</div>
+    </div>
+  </div>
+</div>
+
+<!-- Tier 1: DoS/DDoS -->
+<div class="card u3" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">💥</span>
+    <h3>DoS &amp; DDoS Attacks — All Types &amp; Countermeasures <span class="marks-red">9/10 Papers</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <div class="def-box">A <strong>Denial of Service (DoS)</strong> attack attempts to make a machine or network resource unavailable to its intended users by overwhelming it with traffic or requests. <strong>DDoS</strong> uses multiple compromised systems (botnets) to launch the attack simultaneously.</div>
+
+      <strong>Types of DoS Attacks:</strong>
+      <ul class="point-list">
+        <li><strong>Flooding Attacks:</strong> Send massive amounts of traffic to overwhelm victim. Types: SYN Flood, UDP Flood, ICMP Flood (Ping of Death, Smurf Attack)</li>
+        <li><strong>SYN Flood:</strong> Attacker sends many SYN packets with spoofed source IPs → server allocates resources for half-open connections → server runs out of resources</li>
+        <li><strong>Amplifier/Reflector Attack:</strong> Attacker sends requests to innocent servers (reflectors) with victim's spoofed IP → servers reply to victim with amplified traffic (e.g., DNS amplification, SMURF)</li>
+        <li><strong>Application-level Bandwidth Attack:</strong> Targets specific application (HTTP server) rather than network bandwidth — e.g., Slowloris keeps many connections open</li>
+        <li><strong>Distributed DoS (DDoS):</strong> Uses botnet (thousands of compromised "zombie" machines) to attack victim simultaneously — much harder to mitigate</li>
+      </ul>
+
+      <strong>DDoS Architecture:</strong>
+      <div class="diagram"><span class="kw">Attacker</span>
+    ↓ Commands via C&C
+[<span class="str">Handler/C&C Server</span>]
+    ↓          ↓          ↓
+[<span class="num">Zombie 1</span>]  [<span class="num">Zombie 2</span>]  [<span class="num">Zombie N</span>]
+    ↓          ↓          ↓
+         [<span class="arrow">VICTIM SERVER — overwhelmed!</span>]</div>
+
+      <strong>Countermeasures:</strong>
+      <ul class="point-list">
+        <li>Rate limiting and traffic throttling</li>
+        <li>Ingress/Egress filtering — block spoofed packets</li>
+        <li>SYN cookies — avoid half-open connection state</li>
+        <li>Load balancing across multiple servers</li>
+        <li>Blackholing — route attack traffic to null interface</li>
+        <li>CDN and DDoS protection services (e.g., Cloudflare)</li>
+      </ul>
+      <div class="tip-box">DDOS uses BOTNET. Reflector attack uses INNOCENT 3rd party servers. Amplifier attack amplifies the bandwidth. SYN Flood exploits TCP handshake.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Tier 1: Malware -->
+<div class="card u3" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">🦠</span>
+    <h3>Malware / Virus Types — Complete Classification <span class="marks-red">9/10 Papers</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <div class="def-box"><strong>Malware (Malicious Software)</strong> is any software intentionally designed to cause damage to a computer, server, client, or network. It includes viruses, worms, Trojans, ransomware, spyware, adware, keyloggers, and more.</div>
+
+      <strong>Types of Malware:</strong>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Type</th><th>Description</th><th>Key Feature</th></tr>
+          <tr><td><strong>Virus</strong></td><td>Attaches to legitimate programs; spreads when host program runs</td><td>Needs host program to spread</td></tr>
+          <tr><td><strong>Worm</strong></td><td>Self-replicating; spreads across networks without user action</td><td>No host needed; network spread</td></tr>
+          <tr><td><strong>Trojan Horse</strong></td><td>Disguised as legitimate software; contains hidden malicious code</td><td>No self-replication; social engineering</td></tr>
+          <tr><td><strong>Ransomware</strong></td><td>Encrypts victim's files; demands ransom for decryption key</td><td>Financial extortion</td></tr>
+          <tr><td><strong>Spyware</strong></td><td>Secretly monitors user activity; collects sensitive information</td><td>Silent surveillance</td></tr>
+          <tr><td><strong>Keylogger</strong></td><td>Records keystrokes to capture passwords, credit cards</td><td>Input capture</td></tr>
+          <tr><td><strong>Zombie/Bot</strong></td><td>Compromised machine controlled by attacker via C&C server</td><td>Part of botnet; used in DDoS</td></tr>
+          <tr><td><strong>Rootkit</strong></td><td>Hides malware presence from OS and security tools</td><td>Stealth; hard to detect</td></tr>
+          <tr><td><strong>Adware</strong></td><td>Displays unwanted advertisements</td><td>Revenue generation for attacker</td></tr>
+          <tr><td><strong>Backdoor</strong></td><td>Secret access method bypassing normal authentication</td><td>Persistent access for attacker</td></tr>
+        </table>
+      </div>
+
+      <strong>Types of Viruses:</strong>
+      <ul class="point-list">
+        <li><strong>Boot Sector Virus:</strong> Infects the master boot record (MBR) — loads before the OS</li>
+        <li><strong>File Infector Virus:</strong> Attaches to executable files (.exe, .com)</li>
+        <li><strong>Macro Virus:</strong> Infects documents using macro languages (MS Word, Excel)</li>
+        <li><strong>Polymorphic Virus:</strong> Changes its code signature to avoid detection</li>
+        <li><strong>Metamorphic Virus:</strong> Completely rewrites itself with each infection</li>
+        <li><strong>Stealth Virus:</strong> Hides its presence by intercepting OS calls</li>
+        <li><strong>Multipartite Virus:</strong> Infects both boot sector and files simultaneously</li>
+      </ul>
+
+      <strong>Malware Propagation Mechanisms:</strong>
+      <ul class="point-list">
+        <li>Infected content (email attachments, infected files)</li>
+        <li>Vulnerability exploits (buffer overflow, zero-day)</li>
+        <li>Social engineering (phishing, drive-by downloads)</li>
+        <li>Network worms (self-propagation across networks)</li>
+      </ul>
+      <div class="tip-box">Virus needs host. Worm is standalone. Trojan deceives. Zombie is controlled. Rootkit hides. Remember with: <strong>V-W-T-Z-R</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- Tier 1: Kerberos -->
+<div class="card u2" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">🎫</span>
+    <h3>Kerberos Authentication Protocol <span class="marks-red">8/10 Papers</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <div class="def-box"><strong>Kerberos</strong> is a network authentication protocol that uses tickets to allow nodes communicating over a non-secure network to prove their identity in a secure manner. Developed at MIT, uses symmetric key cryptography and a trusted third party (Key Distribution Center — KDC).</div>
+
+      <strong>Kerberos Components:</strong>
+      <ul class="point-list">
+        <li><strong>Client (C):</strong> The user/entity requesting authentication</li>
+        <li><strong>Authentication Server (AS):</strong> Verifies client identity, issues Ticket Granting Ticket (TGT)</li>
+        <li><strong>Ticket Granting Server (TGS):</strong> Issues service tickets to clients who have valid TGT</li>
+        <li><strong>Application Server (V):</strong> The actual service the client wants to access</li>
+        <li><strong>KDC (Key Distribution Center):</strong> AS + TGS combined</li>
+      </ul>
+
+      <strong>Kerberos Authentication Flow:</strong>
+      <div class="diagram"><span class="cm">Step 1:</span> Client ──→ AS: "I am Alice, I want access"
+<span class="cm">Step 2:</span> AS ──→ Client: <span class="str">TGT</span> (encrypted with Client's password-derived key)
+         + Session Key (for communicating with TGS)
+
+<span class="cm">Step 3:</span> Client ──→ TGS: Present <span class="str">TGT</span> + "I want Service S"
+<span class="cm">Step 4:</span> TGS ──→ Client: <span class="num">Service Ticket</span> (encrypted with Server's key)
+         + Session Key (for communicating with Server)
+
+<span class="cm">Step 5:</span> Client ──→ App Server: Present <span class="num">Service Ticket</span>
+<span class="cm">Step 6:</span> App Server ──→ Client: Authentication confirmed ✓ Access granted!</div>
+
+      <strong>Kerberos V4 vs V5 Differences:</strong>
+      <div class="vs-grid">
+        <div class="vs-card" style="background:#fce4e4;">
+          <h4 style="color:#c0392b;">Kerberos V4</h4>
+          <ul>
+            <li>Works only with DES encryption</li>
+            <li>Limited ticket lifetime (max 21 hours)</li>
+            <li>No support for delegation</li>
+            <li>Not internet-compatible</li>
+            <li>Single realm only</li>
+          </ul>
+        </div>
+        <div class="vs-card" style="background:#e0f7fa;">
+          <h4 style="color:#0097a7;">Kerberos V5 (Current)</h4>
+          <ul>
+            <li>Supports multiple encryption algorithms</li>
+            <li>Flexible ticket lifetime</li>
+            <li>Supports delegation (forwarding)</li>
+            <li>Internet-compatible (RFC 4120)</li>
+            <li>Cross-realm authentication</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tip-box">Kerberos uses TICKETS, not passwords over the network. Single Sign-On (SSO) concept. TGT = passport. Service Ticket = visa for specific service.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Tier 1: Hash Functions -->
+<div class="card u1" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">#️⃣</span>
+    <h3>Hash Functions — SHA, HMAC, Properties <span class="marks-red">8/10 Papers</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <div class="def-box">A <strong>Hash Function</strong> takes an input of arbitrary length and produces a fixed-length output (digest/fingerprint). Used for data integrity verification, digital signatures, and password storage.</div>
+
+      <strong>Properties of a Secure Hash Function:</strong>
+      <ul class="point-list">
+        <li><strong>Variable Input Size:</strong> Can handle any size of input message</li>
+        <li><strong>Fixed Output Size:</strong> Always produces fixed-length output (e.g., SHA-256 = 256 bits)</li>
+        <li><strong>Efficiency:</strong> Easy and fast to compute H(x) for any x</li>
+        <li><strong>One-Way (Pre-image Resistance):</strong> Given H(x), computationally infeasible to find x</li>
+        <li><strong>Second Pre-image Resistance (Weak Collision):</strong> Given x, hard to find x' such that H(x) = H(x')</li>
+        <li><strong>Collision Resistance (Strong Collision):</strong> Computationally infeasible to find any x, x' such that H(x) = H(x')</li>
+      </ul>
+
+      <strong>SHA (Secure Hash Algorithm) Family:</strong>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Algorithm</th><th>Output Size</th><th>Block Size</th><th>Security</th></tr>
+          <tr><td>MD5</td><td>128 bits</td><td>512 bits</td><td>Broken — not secure</td></tr>
+          <tr><td>SHA-1</td><td>160 bits</td><td>512 bits</td><td>Deprecated — collisions found</td></tr>
+          <tr><td>SHA-256</td><td>256 bits</td><td>512 bits</td><td>Current standard — secure</td></tr>
+          <tr><td>SHA-512</td><td>512 bits</td><td>1024 bits</td><td>Strongest — high security</td></tr>
+        </table>
+      </div>
+
+      <strong>HMAC (Hash-based Message Authentication Code):</strong>
+      <ul class="point-list">
+        <li>Combines a hash function with a secret key to provide both integrity AND authenticity</li>
+        <li>Formula: <strong>HMAC(K, M) = H[(K ⊕ opad) || H[(K ⊕ ipad) || M]]</strong></li>
+        <li>ipad = inner padding (0x36 repeated); opad = outer padding (0x5C repeated)</li>
+        <li>Used in TLS, IPSec, SSH protocols</li>
+        <li>More secure than plain hash — requires the secret key to verify</li>
+      </ul>
+      <div class="diagram"><span class="cm">HMAC Structure:</span>
+K ⊕ ipad ──┐
+           ├──→ H[...] ──→ inner hash
+  Message ──┘                  ↓
+K ⊕ opad ──→ H[K⊕opad || inner_hash] ──→ <span class="str">HMAC output</span></div>
+      <div class="tip-box">Compression function: Takes fixed-length input + chaining value → outputs fixed-length. It's the core operation inside hash algorithms like SHA.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TIER 2 ===================== -->
+<div id="tier2"></div>
+<div class="section-header">
+  <div class="section-icon" style="background:#fff6ee;font-size:26px;">🟠</div>
+  <div class="section-title">
+    <h2 style="color:var(--p2);">Tier 2 — VERY LIKELY</h2>
+    <p>Appears in 5–7 out of 10 papers. High chance of appearing.</p>
+  </div>
+</div>
+
+<div class="priority-banner p2">🟠 TIER 2: VERY LIKELY (5–7/10 papers) — Study all of these after Tier 1.</div>
+
+<!-- Tier 2 Summary Table -->
+<div class="card u2" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">📋</span>
+    <h3>Tier 2 Topics — Frequency Overview <span class="marks">5–7/10</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <div class="table-wrap">
+        <table>
+          <tr><th>Topic</th><th>Appearances</th><th>Unit</th></tr>
+          <tr><td>🔐 Access Control (DAC, MAC, RBAC)</td><td><strong>7/10</strong></td><td>Unit 2</td></tr>
+          <tr><td>💻 Buffer Overflow Attacks</td><td><strong>7/10</strong></td><td>Unit 5</td></tr>
+          <tr><td>🔒 SSL / TLS</td><td><strong>7/10</strong></td><td>Unit 7</td></tr>
+          <tr><td>🗄️ Database Security &amp; Encryption</td><td><strong>7/10</strong></td><td>Unit 2</td></tr>
+          <tr><td>📧 S/MIME &amp; Secure Email (PGP)</td><td><strong>7/10</strong></td><td>Unit 7</td></tr>
+          <tr><td>🔑 AES Algorithm</td><td><strong>6/10</strong></td><td>Unit 6</td></tr>
+          <tr><td>👤 Authentication (password, token, biometric)</td><td><strong>6/10</strong></td><td>Unit 2</td></tr>
+          <tr><td>📁 UNIX/Linux File Access Control</td><td><strong>6/10</strong></td><td>Unit 2/5</td></tr>
+          <tr><td>🛡️ Intrusion Prevention Systems (IPS)</td><td><strong>6/10</strong></td><td>Unit 4</td></tr>
+          <tr><td>📜 X.509 Certificate</td><td><strong>6/10</strong></td><td>Unit 7</td></tr>
+          <tr><td>🍯 Honeypots</td><td><strong>5/10</strong></td><td>Unit 4</td></tr>
+          <tr><td>🤝 Diffie-Hellman Key Exchange</td><td><strong>5/10</strong></td><td>Unit 1</td></tr>
+          <tr><td>🌐 IPv4 vs IPv6 Security</td><td><strong>5/10</strong></td><td>Unit 7</td></tr>
+          <tr><td>☁️ Cloud Security</td><td><strong>5/10</strong></td><td>Unit 3</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Tier 2: Access Control -->
+<div class="card u2" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">🔐</span>
+    <h3>Access Control — DAC, MAC, RBAC <span class="marks">7/10</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <div class="def-box">Access Control is the process of granting or denying specific requests to obtain and use information and related information processing services. It enforces the security policy regarding who can access what resources.</div>
+
+      <div class="two-col">
+        <div class="mini-card">
+          <h4 style="color:#0097a7;">DAC — Discretionary Access Control</h4>
+          <ul class="point-list">
+            <li>Owner of resource controls access</li>
+            <li>Owner can grant permissions to others</li>
+            <li>Uses Access Control Lists (ACLs)</li>
+            <li>Flexible but less secure</li>
+            <li>Used in: Unix file system, Windows NTFS</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4 style="color:#6c5ce7;">MAC — Mandatory Access Control</h4>
+          <ul class="point-list">
+            <li>System enforces access — not owner</li>
+            <li>Based on security labels (Top Secret, Secret, etc.)</li>
+            <li>User cannot override — policy is mandatory</li>
+            <li>Used in military/government systems</li>
+            <li>Implements Bell-LaPadula model</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4 style="color:#e84118;">RBAC — Role-Based Access Control</h4>
+          <ul class="point-list">
+            <li>Access based on user's role in organization</li>
+            <li>Users assigned to roles; roles get permissions</li>
+            <li>Easy to manage for large organizations</li>
+            <li>Example: Doctor role can access patient records; Receptionist cannot</li>
+            <li>Most widely used in enterprise systems</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4 style="color:#00897b;">UNIX File Access Control</h4>
+          <ul class="point-list">
+            <li>Three categories: Owner, Group, Others</li>
+            <li>Three permissions: Read (r=4), Write (w=2), Execute (x=1)</li>
+            <li>chmod 755: Owner=rwx, Group=r-x, Others=r-x</li>
+            <li>SUID bit allows running with owner's privileges</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tip-box">DAC = Owner decides. MAC = System decides. RBAC = Role decides. For bank RBAC example: Manager role → full access; Teller role → limited access; Auditor role → read-only.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Tier 2: Buffer Overflow -->
+<div class="card u5" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">💻</span>
+    <h3>Buffer Overflow Attacks &amp; Defenses <span class="marks">7/10</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <div class="def-box">A <strong>Buffer Overflow</strong> attack occurs when a program writes more data to a buffer than it can hold, causing the excess data to overwrite adjacent memory — particularly the return address on the stack, allowing the attacker to redirect execution to malicious code.</div>
+
+      <strong>How Buffer Overflow Works:</strong>
+      <div class="diagram"><span class="cm">Normal Stack Layout:</span>
+[  Local Buffer (e.g., 64 bytes)  ]
+[       Return Address             ]
+[       Previous Frame Pointer     ]
+[       Function Arguments         ]
+
+<span class="cm">After Buffer Overflow Attack:</span>
+[  Shellcode (malicious code)      ]  ← overflowed input
+[  <span class="arrow">Return Address → Shellcode!</span>       ]  ← overwritten!
+[       (rest corrupted)           ]
+
+Result: When function returns, CPU jumps to <span class="str">shellcode</span> instead of legitimate code</div>
+
+      <strong>Types of Buffer Overflow:</strong>
+      <ul class="point-list">
+        <li><strong>Stack Overflow:</strong> Overwrites stack memory — most common type</li>
+        <li><strong>Heap Overflow:</strong> Overwrites heap-allocated memory</li>
+        <li><strong>Format String Attack:</strong> Exploits format string functions like printf()</li>
+      </ul>
+
+      <strong>Defenses Against Buffer Overflow:</strong>
+      <ul class="point-list">
+        <li><strong>Input Validation:</strong> Check all user input for length before processing</li>
+        <li><strong>Safe Library Functions:</strong> Use strncpy() instead of strcpy(), fgets() instead of gets()</li>
+        <li><strong>Stack Canaries:</strong> Place random "canary" value before return address — check before function return</li>
+        <li><strong>ASLR (Address Space Layout Randomization):</strong> Randomize memory addresses — attacker can't predict shellcode location</li>
+        <li><strong>DEP/NX Bit (Non-Executable Stack):</strong> Mark stack as non-executable — prevents shellcode execution on stack</li>
+        <li><strong>Compiler Warnings:</strong> Use -Wall, -Wformat to catch dangerous functions during compilation</li>
+        <li><strong>Static Analysis Tools:</strong> Use tools like Coverity, Fortify to detect overflow vulnerabilities in code</li>
+      </ul>
+      <div class="tip-box">Defenses mnemonic: <strong>I S C A D</strong> = Input validation, Safe functions, Canaries, ASLR, DEP/NX. Stack overflow = most common. ASLR + DEP together = very effective combination.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Tier 2: SSL/TLS -->
+<div class="card u7" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">🔒</span>
+    <h3>SSL / TLS — Differences, Working, Handshake <span class="marks">7/10</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <div class="def-box"><strong>SSL (Secure Socket Layer)</strong> and its successor <strong>TLS (Transport Layer Security)</strong> are cryptographic protocols that provide secure communication over networks. They operate between the Transport and Application layers, providing encryption, authentication, and integrity.</div>
+
+      <strong>SSL/TLS Services:</strong>
+      <ul class="point-list">
+        <li><strong>Confidentiality:</strong> Data encrypted using symmetric keys negotiated during handshake</li>
+        <li><strong>Server Authentication:</strong> Server proves identity using digital certificate (X.509)</li>
+        <li><strong>Client Authentication:</strong> Optional — client can also present certificate</li>
+        <li><strong>Message Integrity:</strong> MAC used to detect any tampering</li>
+      </ul>
+
+      <strong>TLS Handshake (Simplified):</strong>
+      <div class="diagram"><span class="label">Client</span>                          <span class="label">Server</span>
+  ──→ ClientHello (supported ciphers, random) ──→
+  ←── ServerHello (chosen cipher, random)     ←──
+  ←── Certificate (server's X.509 cert)       ←──
+  ←── ServerHelloDone                         ←──
+  ──→ ClientKeyExchange (pre-master secret)   ──→
+  ──→ ChangeCipherSpec                        ──→
+  ──→ Finished (encrypted)                   ──→
+  ←── ChangeCipherSpec                        ←──
+  ←── Finished (encrypted)                   ←──
+  ====== Secure Communication Begins ======</div>
+
+      <strong>SSL vs TLS Comparison:</strong>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Feature</th><th>SSL</th><th>TLS</th></tr>
+          <tr><td>Version</td><td>SSL 2.0, 3.0 (deprecated)</td><td>TLS 1.0, 1.1, 1.2, 1.3 (current)</td></tr>
+          <tr><td>Security</td><td>Vulnerable — POODLE, BEAST attacks</td><td>Much stronger — fixes SSL vulnerabilities</td></tr>
+          <tr><td>Handshake</td><td>Simpler, less secure</td><td>More complex, more secure</td></tr>
+          <tr><td>Alert messages</td><td>Not encrypted</td><td>Encrypted</td></tr>
+          <tr><td>Usage</td><td>Obsolete — should not use</td><td>Current standard — use TLS 1.3</td></tr>
+          <tr><td>Hash for MAC</td><td>Uses MD5/SHA-1</td><td>HMAC with stronger algorithms</td></tr>
+        </table>
+      </div>
+      <div class="tip-box">HTTPS = HTTP + TLS. Port 443 for HTTPS, Port 80 for HTTP. TLS 1.3 removed weak ciphers and forward secrecy is mandatory. SSL is deprecated — never use SSL 2.0/3.0.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Tier 2: AES Algorithm -->
+<div class="card u6" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">🔑</span>
+    <h3>AES Algorithm — Advanced Encryption Standard <span class="marks">6/10</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <div class="def-box"><strong>AES (Advanced Encryption Standard)</strong> is a symmetric block cipher adopted by NIST in 2001 to replace DES. It operates on 128-bit blocks and supports key sizes of 128, 192, or 256 bits. Also known as Rijndael.</div>
+
+      <strong>AES Parameters:</strong>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Key Size</th><th>Rounds</th><th>Security Level</th></tr>
+          <tr><td>AES-128</td><td>10 rounds</td><td>128 bits</td></tr>
+          <tr><td>AES-192</td><td>12 rounds</td><td>192 bits</td></tr>
+          <tr><td>AES-256</td><td>14 rounds</td><td>256 bits (strongest)</td></tr>
+        </table>
+      </div>
+
+      <strong>AES Round Operations (applied per round):</strong>
+      <ul class="point-list">
+        <li><strong>SubBytes:</strong> Non-linear substitution — each byte replaced using an S-Box lookup table (provides confusion)</li>
+        <li><strong>ShiftRows:</strong> Rows of the 4×4 state matrix are cyclically shifted left by 0, 1, 2, 3 positions</li>
+        <li><strong>MixColumns:</strong> Each column of state is multiplied with a fixed polynomial in GF(2⁸) (provides diffusion)</li>
+        <li><strong>AddRoundKey:</strong> Each byte XORed with the round key derived from the main key (via key schedule)</li>
+      </ul>
+
+      <strong>AES vs DES Comparison:</strong>
+      <div class="vs-grid">
+        <div class="vs-card" style="background:#fce4e4;">
+          <h4 style="color:#c0392b;">DES (Old)</h4>
+          <ul>
+            <li>56-bit key — too short, broken by brute force</li>
+            <li>64-bit block size</li>
+            <li>16 rounds (Feistel structure)</li>
+            <li>Developed in 1977 — outdated</li>
+          </ul>
+        </div>
+        <div class="vs-card" style="background:#edfaf6;">
+          <h4 style="color:#00897b;">AES (Current)</h4>
+          <ul>
+            <li>128/192/256-bit key — secure</li>
+            <li>128-bit block size</li>
+            <li>10/12/14 rounds (SPN structure)</li>
+            <li>Adopted 2001 — current standard</li>
+          </ul>
+        </div>
+      </div>
+
+      <strong>Cipher Block Modes of Operation:</strong>
+      <ul class="point-list">
+        <li><strong>ECB (Electronic Code Book):</strong> Each block encrypted independently — NOT secure (same plaintext = same ciphertext)</li>
+        <li><strong>CBC (Cipher Block Chaining):</strong> Each block XORed with previous ciphertext before encryption — most common secure mode</li>
+        <li><strong>CFB (Cipher Feedback):</strong> Converts block cipher to stream cipher — encrypts feedback of ciphertext</li>
+        <li><strong>OFB (Output Feedback):</strong> Keystream generated independently — no error propagation</li>
+        <li><strong>CTR (Counter):</strong> Encrypts counter value — allows parallel processing</li>
+      </ul>
+      <div class="tip-box">AES Round Steps: <strong>S-S-M-A</strong> = SubBytes, ShiftRows, MixColumns, AddRoundKey. Last round skips MixColumns! ECB = insecure. CBC = standard choice.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Tier 2: S/MIME & PGP -->
+<div class="card u7" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">📧</span>
+    <h3>S/MIME &amp; PGP — Secure Email Protocols <span class="marks">7/10</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <strong>PGP (Pretty Good Privacy):</strong>
+      <div class="def-box">PGP provides authentication and confidentiality for email. It uses a "web of trust" model for key distribution rather than a central Certificate Authority.</div>
+      <strong>PGP Services:</strong>
+      <ul class="point-list">
+        <li><strong>Authentication:</strong> Digital signature using sender's private key</li>
+        <li><strong>Confidentiality:</strong> Message encrypted with one-time session key; session key encrypted with recipient's public key</li>
+        <li><strong>Compression:</strong> Compresses message before encryption (saves bandwidth)</li>
+        <li><strong>Email Compatibility:</strong> Converts binary to ASCII using Radix-64/Base64 encoding</li>
+        <li><strong>Segmentation:</strong> Large messages split into segments for email delivery</li>
+      </ul>
+
+      <strong>PGP Message Generation:</strong>
+      <div class="diagram"><span class="label">Sender:</span>
+Message M ──→ [<span class="kw">Compress</span>] ──→ [<span class="kw">Encrypt with Session Key Ks</span>] ──→ Encrypted Msg
+                                            Ks ──→ [<span class="kw">Encrypt with Receiver's Public Key</span>] ──→ Encrypted Ks
+Message M ──→ [<span class="kw">Hash</span>] ──→ [<span class="kw">Encrypt Hash with Sender's Private Key</span>] ──→ Signature
+
+<span class="arrow">Send: {Encrypted Msg + Encrypted Ks + Signature}</span> ──→ [<span class="str">Radix-64 encoding</span>] ──→ Email
+
+<span class="label">Receiver:</span> Decode → Verify Signature → Decrypt Ks using Private Key → Decrypt Message</div>
+
+      <strong>S/MIME (Secure/Multipurpose Internet Mail Extensions):</strong>
+      <ul class="point-list">
+        <li>Standard for public key encryption and signing of MIME email data</li>
+        <li>Uses hierarchical PKI (Certificate Authorities) unlike PGP's web of trust</li>
+        <li>Provides: enveloped data (confidentiality), signed data (authentication), signed-and-enveloped data</li>
+        <li>Built into major email clients (Outlook, Thunderbird)</li>
+        <li>Uses X.509 certificates issued by trusted CAs</li>
+      </ul>
+      <div class="tip-box">PGP = Web of Trust (no central CA). S/MIME = Hierarchical PKI (uses CAs). Both provide: Authentication + Confidentiality + Integrity for email.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Tier 2: Diffie-Hellman -->
+<div class="card u1" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">🤝</span>
+    <h3>Diffie-Hellman Key Exchange Algorithm <span class="marks">5/10</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <div class="def-box"><strong>Diffie-Hellman</strong> is the first public-key algorithm, used for secure key exchange over an insecure channel. It allows two parties to establish a shared secret without having met before, without transmitting the secret key itself.</div>
+      <strong>Algorithm Steps:</strong>
+      <ul class="point-list">
+        <li>Agree on public prime p and primitive root g (public knowledge)</li>
+        <li>Alice: picks secret a, computes A = g^a mod p, sends A to Bob</li>
+        <li>Bob: picks secret b, computes B = g^b mod p, sends B to Alice</li>
+        <li>Alice computes: K = B^a mod p = g^(ab) mod p</li>
+        <li>Bob computes: K = A^b mod p = g^(ab) mod p</li>
+        <li>Both now have the same shared secret K!</li>
+      </ul>
+      <div class="diagram"><span class="cm">Public: p = 23, g = 5</span>
+Alice: a=6,  A = 5^6 mod 23  = 8    ──→ sends 8 to Bob
+Bob:   b=15, B = 5^15 mod 23 = 19   ──→ sends 19 to Alice
+Alice: K = 19^6 mod 23  = <span class="str">2</span>
+Bob:   K =  8^15 mod 23 = <span class="str">2</span>   ✓ Same key!</div>
+      <div class="tip-box">DH provides key exchange, NOT encryption. Vulnerable to Man-in-the-Middle (MITM) attack if no authentication. Use authenticated DH or combine with PKI for security.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Tier 2: X.509 -->
+<div class="card u7" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">📜</span>
+    <h3>X.509 Digital Certificates &amp; PKI <span class="marks">6/10</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <div class="def-box"><strong>X.509</strong> is the standard format for public key certificates used in SSL/TLS, S/MIME, and many other protocols. A certificate binds a public key to an entity's identity, signed by a trusted Certificate Authority (CA).</div>
+      <strong>X.509 Certificate Fields:</strong>
+      <ul class="point-list">
+        <li><strong>Version:</strong> Certificate format version (v1, v2, v3)</li>
+        <li><strong>Serial Number:</strong> Unique identifier assigned by CA</li>
+        <li><strong>Signature Algorithm:</strong> Algorithm used by CA to sign the certificate</li>
+        <li><strong>Issuer Name:</strong> Name of the Certificate Authority</li>
+        <li><strong>Validity Period:</strong> Not Before and Not After dates</li>
+        <li><strong>Subject Name:</strong> Name of the entity the certificate belongs to</li>
+        <li><strong>Subject Public Key Info:</strong> The actual public key + algorithm</li>
+        <li><strong>CA's Digital Signature:</strong> CA signs all above with its private key</li>
+      </ul>
+      <strong>Certificate Chain of Trust:</strong>
+      <div class="diagram"><span class="str">Root CA</span> (self-signed, most trusted)
+    ↓ signs
+<span class="label">Intermediate CA</span>
+    ↓ signs
+<span class="num">End-Entity Certificate</span> (e.g., website.com)
+    ↓ verified by
+<span class="arrow">Browser/Client</span> (checks chain up to trusted Root CA)</div>
+      <div class="tip-box">PKIX = Public Key Infrastructure X.509. CRL (Certificate Revocation List) = list of revoked certificates. OCSP = Online Certificate Status Protocol — real-time revocation check.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TIER 3 ===================== -->
+<div id="tier3"></div>
+<div class="section-header">
+  <div class="section-icon" style="background:#fffce8;font-size:26px;">🟡</div>
+  <div class="section-title">
+    <h2 style="color:#b8860b;">Tier 3 — OCCASIONAL</h2>
+    <p>Appears in 3–4 out of 10 papers. Study if time permits after Tier 1 &amp; 2.</p>
+  </div>
+</div>
+
+<div class="priority-banner p3">🟡 TIER 3: OCCASIONAL (3–4/10 papers) — Good to prepare; may appear as short notes in Q1.</div>
+
+<!-- Tier 3 Topics -->
+<div class="card u7" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">🌐</span>
+    <h3>VPN — Virtual Private Network <span class="marks">4/10</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <div class="def-box">A <strong>VPN (Virtual Private Network)</strong> extends a private network across a public network, enabling users to send and receive data as if their devices were directly connected to the private network. It provides confidentiality, integrity, and authentication over untrusted networks.</div>
+      <strong>VPN Architecture Types:</strong>
+      <ul class="point-list">
+        <li><strong>Site-to-Site VPN:</strong> Connects two entire networks (e.g., HQ and branch office) — always-on tunnel</li>
+        <li><strong>Remote Access VPN:</strong> Individual user connects to corporate network from remote location</li>
+        <li><strong>SSL VPN:</strong> Uses SSL/TLS — works via browser without special client software</li>
+        <li><strong>IPSec VPN:</strong> Uses IPSec protocols for tunnel — more secure, requires VPN client</li>
+      </ul>
+      <strong>VPN Security Protocols:</strong>
+      <ul class="point-list">
+        <li><strong>IPSec:</strong> Authentication Header (AH) + Encapsulating Security Payload (ESP)</li>
+        <li><strong>L2TP/IPSec:</strong> Layer 2 Tunneling Protocol over IPSec</li>
+        <li><strong>OpenVPN:</strong> Open-source, uses SSL/TLS</li>
+        <li><strong>WireGuard:</strong> Modern, lightweight VPN protocol</li>
+      </ul>
+      <div class="tip-box">IPSec has two modes: <strong>Transport Mode</strong> (encrypts payload only) and <strong>Tunnel Mode</strong> (encrypts entire IP packet including header). Tunnel mode used for VPNs.</div>
+    </div>
+  </div>
+</div>
+
+<div class="card u3" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">🎣</span>
+    <h3>Phishing, Spyware, Keyloggers &amp; Social Engineering <span class="marks">4/10</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <div class="def-box"><strong>Social Engineering</strong> is the psychological manipulation of people into divulging confidential information or performing actions that may compromise security. It exploits human trust rather than technical vulnerabilities.</div>
+      <div class="two-col">
+        <div class="mini-card">
+          <h4 style="color:#e84118;">Phishing</h4>
+          <ul class="point-list">
+            <li>Fraudulent emails/websites mimicking legitimate sources</li>
+            <li>Goal: steal credentials, financial info</li>
+            <li>Types: Spear phishing (targeted), Whaling (executives), Smishing (SMS)</li>
+            <li>Defense: User training, email filters, 2FA</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4 style="color:#8e44ad;">Spyware</h4>
+          <ul class="point-list">
+            <li>Secretly monitors user activity</li>
+            <li>Collects passwords, browsing history, screenshots</li>
+            <li>Often bundled with free software</li>
+            <li>Defense: Antivirus, regular scans</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4 style="color:#0097a7;">Keylogger</h4>
+          <ul class="point-list">
+            <li>Records every keystroke</li>
+            <li>Software or hardware based</li>
+            <li>Captures passwords, credit card numbers</li>
+            <li>Defense: Anti-keylogger software, virtual keyboards</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4 style="color:#6c5ce7;">Trojan</h4>
+          <ul class="point-list">
+            <li>Disguised as legitimate software</li>
+            <li>Opens backdoor for attacker</li>
+            <li>No self-replication</li>
+            <li>Defense: Download only from trusted sources</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card u7" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">📶</span>
+    <h3>IEEE 802.11 Wireless LAN Security <span class="marks">4/10</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <div class="def-box"><strong>IEEE 802.11</strong> is the standard for Wireless LAN (Wi-Fi). Security has evolved from WEP (broken) → WPA → WPA2 → WPA3 (current).</div>
+      <strong>Wireless Security Protocols:</strong>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Protocol</th><th>Encryption</th><th>Status</th></tr>
+          <tr><td>WEP (Wired Equivalent Privacy)</td><td>RC4 (40/104-bit)</td><td>⛔ Broken — do not use</td></tr>
+          <tr><td>WPA (Wi-Fi Protected Access)</td><td>TKIP (RC4)</td><td>⚠️ Deprecated — weak</td></tr>
+          <tr><td>WPA2</td><td>AES-CCMP (128-bit)</td><td>✅ Secure — current</td></tr>
+          <tr><td>WPA3</td><td>AES-256, SAE</td><td>✅ Most secure — latest</td></tr>
+        </table>
+      </div>
+      <strong>Wireless Attack Types:</strong>
+      <ul class="point-list">
+        <li><strong>Eavesdropping:</strong> Listening to unencrypted wireless traffic</li>
+        <li><strong>Evil Twin Attack:</strong> Fake access point with same name (SSID) as legitimate one</li>
+        <li><strong>Deauthentication Attack:</strong> Forces clients to disconnect — used in WPA handshake capture</li>
+        <li><strong>WPS Pin Attack:</strong> Brute-forces WPS PIN to get network password</li>
+      </ul>
+      <div class="tip-box">WPA3 uses SAE (Simultaneous Authentication of Equals) — replaces PSK (Pre-Shared Key). Provides forward secrecy — old sessions can't be decrypted even if password is compromised later.</div>
+    </div>
+  </div>
+</div>
+
+<div class="card u2" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">👁️</span>
+    <h3>Biometric Authentication — Iris &amp; Fingerprint Systems <span class="marks">4/10</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <div class="def-box"><strong>Biometric Authentication</strong> verifies identity using unique physical or behavioral characteristics that cannot be stolen or forgotten (unlike passwords or tokens).</div>
+      <strong>Types of Biometric Systems:</strong>
+      <ul class="point-list">
+        <li><strong>Fingerprint Recognition:</strong> Analyzes ridge patterns and minutiae points — most widely used</li>
+        <li><strong>Iris Recognition:</strong> Analyzes unique iris patterns using infrared camera — very high accuracy</li>
+        <li><strong>Facial Recognition:</strong> Maps facial geometry and landmark distances</li>
+        <li><strong>Voice Recognition:</strong> Analyzes vocal patterns — behavioral biometric</li>
+        <li><strong>Retina Scan:</strong> Blood vessel patterns in retina — most accurate but invasive</li>
+      </ul>
+      <strong>Iris Biometric System in Detail:</strong>
+      <ul class="point-list">
+        <li>Captures iris image using near-infrared illumination</li>
+        <li>Segments iris region (remove pupil and eyelids)</li>
+        <li>Extracts iris code (typically 2048 bits) using Gabor wavelets</li>
+        <li>Matches stored IrisCode with query IrisCode using Hamming Distance</li>
+        <li>Threshold determines accept/reject — typically &lt; 0.32 Hamming Distance = match</li>
+        <li>FAR (False Accept Rate) and FRR (False Reject Rate) measure performance</li>
+      </ul>
+      <div class="tip-box">Biometric performance: <strong>FAR</strong> = impostor accepted (security risk). <strong>FRR</strong> = legitimate user rejected (usability issue). <strong>EER</strong> = Equal Error Rate = point where FAR = FRR. Lower EER = better system.</div>
+    </div>
+  </div>
+</div>
+
+<div class="card u4" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">🍯</span>
+    <h3>Honeypots — Intrusion Trap Systems <span class="marks">5/10</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <div class="def-box">A <strong>Honeypot</strong> is a security mechanism set to detect, deflect, or study unauthorized use of information systems. It is a deliberately vulnerable computer/system designed to attract attackers so their techniques can be monitored and studied.</div>
+      <strong>Types of Honeypots:</strong>
+      <ul class="point-list">
+        <li><strong>Low-Interaction Honeypot:</strong> Simulates services only — limited interaction. Example: Honeyd</li>
+        <li><strong>High-Interaction Honeypot:</strong> Real OS and services — attacker gets full system access. More data collected but more risk.</li>
+        <li><strong>Honeynet:</strong> Network of honeypots — monitors attacks on entire network</li>
+        <li><strong>Production Honeypot:</strong> Deployed within production environment to detect real attacks</li>
+        <li><strong>Research Honeypot:</strong> Used by security researchers to study attack techniques</li>
+      </ul>
+      <strong>Advantages of Honeypots:</strong>
+      <ul class="point-list">
+        <li>Collects information about attacker tools, techniques, and intentions</li>
+        <li>Detects new attack methods (zero-day exploits)</li>
+        <li>Distracts attackers away from real systems</li>
+        <li>Low false positive rate — any connection to honeypot is suspicious</li>
+      </ul>
+      <strong>Disadvantages:</strong>
+      <ul class="point-list">
+        <li>Only detects attackers who interact with the honeypot</li>
+        <li>Risk of honeypot being used as launching pad for further attacks</li>
+        <li>Legal issues — fingerprinting may be considered entrapment</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TIER 4 ===================== -->
+<div id="tier4"></div>
+<div class="section-header">
+  <div class="section-icon" style="background:#edfaf3;font-size:26px;">🟢</div>
+  <div class="section-title">
+    <h2 style="color:#27ae60;">Tier 4 — RARE</h2>
+    <p>Appears 1–2 times only. Low probability — review only if Tiers 1–3 are complete.</p>
+  </div>
+</div>
+
+<div class="priority-banner p4">🟢 TIER 4: RARE (1–2/10 papers) — Quick revision only. Focus on knowing the concept name and 2–3 lines.</div>
+
+<div class="card u1" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">📗</span>
+    <h3>Tier 4 Rare Topics — Quick Reference <span class="marks">1–2/10</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <div class="two-col">
+        <div class="mini-card">
+          <h4 style="color:#6c5ce7;">Chinese Remainder Theorem (CRT)</h4>
+          <ul class="point-list">
+            <li>Used to speed up RSA computations</li>
+            <li>Decomposes large modular arithmetic into smaller problems</li>
+            <li>If n = p×q, compute mod p and mod q separately, then combine</li>
+            <li>Speedup factor: ~4x for RSA decryption</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4 style="color:#0097a7;">Steganography</h4>
+          <ul class="point-list">
+            <li>Art of hiding secret message within ordinary file</li>
+            <li>Example: hiding text in image pixels (LSB technique)</li>
+            <li>vs Cryptography: Crypto hides content; Stego hides existence of message</li>
+            <li>Used in digital watermarking, covert communications</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4 style="color:#e84118;">SQL Injection</h4>
+          <ul class="point-list">
+            <li>Attacker injects malicious SQL code into input fields</li>
+            <li>Example: ' OR '1'='1 — bypasses login</li>
+            <li>Countermeasures: Prepared statements/parameterized queries, input validation</li>
+            <li>Can lead to data theft, modification, deletion</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4 style="color:#00897b;">Federated Identity Management</h4>
+          <ul class="point-list">
+            <li>Single set of credentials used across multiple organizations</li>
+            <li>Example: "Login with Google" across multiple websites</li>
+            <li>Uses SAML, OAuth 2.0, OpenID Connect protocols</li>
+            <li>Enables Single Sign-On (SSO) across domains</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4 style="color:#8e44ad;">IP Spoofing</h4>
+          <ul class="point-list">
+            <li>Attacker forges source IP address in packets</li>
+            <li>Makes traffic appear to come from trusted/different source</li>
+            <li>Used in DDoS amplification, session hijacking</li>
+            <li>Defense: Ingress filtering, cryptographic authentication</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4 style="color:#c0392b;">Knapsack Algorithm</h4>
+          <ul class="point-list">
+            <li>Early public-key cryptosystem based on subset sum problem</li>
+            <li>Proposed by Merkle-Hellman in 1978</li>
+            <li>Uses superincreasing sequence for easy decryption</li>
+            <li>Broken by Shamir in 1982 — not used in practice</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== UNIT-WISE QUESTION BANK ===================== -->
+
+<div id="unit1"></div>
+<div class="section-header">
+  <div class="section-icon" style="background:var(--u1-bg);">🔏</div>
+  <div class="section-title">
+    <h2 style="color:var(--u1);">Unit 1 — Cryptography &amp; Public Key Crypto</h2>
+    <p>All PYQ Questions from this unit</p>
+  </div>
+</div>
+
+<div class="card u1" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">📝</span>
+    <h3>Unit 1 — All Previous Year Questions <span class="marks">Short + Long</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <strong>Short Answer (2 marks — Q1 type):</strong>
+      <ul class="point-list">
+        <li>Define cryptography.</li>
+        <li>Differentiate symmetric and asymmetric encryption.</li>
+        <li>What is meant by Message Authentication?</li>
+        <li>Define Digital Signature.</li>
+        <li>What is the role of compression function in hash function?</li>
+        <li>Define public key encryption.</li>
+        <li>What is PKI — Public Key Infrastructure?</li>
+        <li>What are stream ciphers? Explain.</li>
+        <li>What is HMAC operation?</li>
+        <li>What are different types of attacks in network security?</li>
+        <li>Write a short note on DES.</li>
+        <li>What requirements must asymmetric key cryptography fulfill?</li>
+      </ul>
+      <strong>Long Answer (7 marks — Q2-Q8 type):</strong>
+      <ul class="point-list">
+        <li>Explain RSA algorithm. Perform encryption and decryption with P=17, q=11, e=7, M=88. (May 2025)</li>
+        <li>Explain RSA algorithm. In RSA, e=31, n=3599 — find the private key. (Mar 2020)</li>
+        <li>What are discrete logarithms? How used in Public Key Cryptography? (May 2025-3250)</li>
+        <li>What is Chinese Remainder Theorem? (May 2025-3250)</li>
+        <li>Illustrate SHA algorithm with example. (May 2025-3250)</li>
+        <li>Explain Message Authentication and Hash Functions. (Apr 2024)</li>
+        <li>How is Digital Signature generated? Explain sender-side creation and receiver-side verification. (May 2025)</li>
+        <li>How Digital Signature differs from authentication protocols? (May 2025-3250)</li>
+        <li>Explain Diffie-Hellman key exchange algorithm. (May 2025-3236)</li>
+        <li>Give the design of HMAC and explain its operation. (Mar 2020)</li>
+        <li>Explain Cipher Block Modes of Operation. (May 2025-3236, May 2023)</li>
+        <li>Explain Symmetric Encryption principles. (Apr 2024-3225)</li>
+        <li>Explain Asymmetric Algorithms with example. (Apr 2024-3225)</li>
+        <li>How is steganography different from cryptography? (07-4221)</li>
+        <li>Write a note on applications of MACs. (May 2025-3210)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="unit2"></div>
+<div class="section-header">
+  <div class="section-icon" style="background:var(--u2-bg);">🔓</div>
+  <div class="section-title">
+    <h2 style="color:var(--u2);">Unit 2 — Access Control &amp; Authentication</h2>
+    <p>All PYQ Questions from this unit</p>
+  </div>
+</div>
+
+<div class="card u2" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">📝</span>
+    <h3>Unit 2 — All Previous Year Questions <span class="marks">Short + Long</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <strong>Short Answer (2 marks):</strong>
+      <ul class="point-list">
+        <li>What is Kerberos? (May 2025-3236)</li>
+        <li>Write about Access Control Principles. (May 2023, Apr 2019)</li>
+        <li>What is meant by token-based authentication? (Jul 2022)</li>
+        <li>What is message authentication? (May 2023)</li>
+        <li>Explain X.509 certificates. (07 BENG-3210)</li>
+        <li>What is Federated Identity Management? (Mar 2020)</li>
+        <li>Explain the need for Secure Socket Layer. (May 2025-3250)</li>
+        <li>What is statistical database security? (Apr 2024-3236)</li>
+      </ul>
+      <strong>Long Answer (7 marks):</strong>
+      <ul class="point-list">
+        <li>Explain UNIX File Access Control. (May 2025-3236, Jul 2022, Apr 2019)</li>
+        <li>Explain authentication in Computer Networks. (May 2025-3236)</li>
+        <li>Explain Security Architecture for Open System with sketch. (Apr 2024, Jul 2022)</li>
+        <li>Explain Access Control Principles (DAC, MAC, RBAC). (Multiple)</li>
+        <li>Explain Discretionary Access Control (DAC) with example. (Jul 2022)</li>
+        <li>Explain Role-Based Access Control (RBAC) — bank case study. (Mar 2020)</li>
+        <li>What is database security? Discuss access control mechanism. (Mar 2020)</li>
+        <li>Discuss password-based and token-based authentication. (Jul 2022, Mar 2020)</li>
+        <li>Explain Kerberos authentication protocol — architecture, versions. (Multiple)</li>
+        <li>What is Biometric authentication? Explain Iris Biometric System. (Multiple)</li>
+        <li>Explain digital certificate authority and Key Management. (May 2023)</li>
+        <li>What are security problems for ATM systems? (Mar 2020)</li>
+        <li>Explain Remote user authentication. (Apr 2019)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="unit3"></div>
+<div class="section-header">
+  <div class="section-icon" style="background:var(--u3-bg);">🦠</div>
+  <div class="section-title">
+    <h2 style="color:var(--u3);">Unit 3 — Malicious Software &amp; Attacks</h2>
+    <p>All PYQ Questions from this unit</p>
+  </div>
+</div>
+
+<div class="card u3" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">📝</span>
+    <h3>Unit 3 — All Previous Year Questions <span class="marks">Short + Long</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <strong>Short Answer (2 marks):</strong>
+      <ul class="point-list">
+        <li>Define Malicious Software. (May 2023)</li>
+        <li>Define WORMS. (Apr 2024-3225)</li>
+        <li>What is Zombie? (Multiple papers)</li>
+        <li>What is Cloud Security? (Multiple)</li>
+        <li>What are Botnets and how do they operate? (May 2025-3210)</li>
+        <li>What are SPAM emails and their threats? (May 2025-3210)</li>
+        <li>What is Phishing? (Multiple)</li>
+        <li>What are application-based bandwidth attacks? (Multiple)</li>
+        <li>What are amplifier attacks? (Jul 2022, May 2025-3236)</li>
+      </ul>
+      <strong>Long Answer (7 marks):</strong>
+      <ul class="point-list">
+        <li>Explain different types of Malicious Software (Malware). (Multiple)</li>
+        <li>Explain Malware, Zombie and Key Loggers. (May 2025-3236)</li>
+        <li>Explain different types of viruses — causes, characteristics, effects, countermeasures. (Apr 2019)</li>
+        <li>What are types of DoS attacks? Explain in detail. (Multiple)</li>
+        <li>Explain Distributed Denial of Service (DDoS) Attacks. (Apr 2024-3225)</li>
+        <li>Explain various types of flooding attacks. (Mar 2020, Jul 2022)</li>
+        <li>Discuss reflector and amplifier attacks with example. (Jul 2022)</li>
+        <li>What is social engineering? Explain about E-mail threats. (Jul 2022)</li>
+        <li>Describe Cloud Security and its security requirements. (May 2023, Jul 2022)</li>
+        <li>Write short notes on Phishing, key loggers, spyware and Trojans. (Jul 2022)</li>
+        <li>Explain malware payloads in detail. (Jul 2022)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="unit4"></div>
+<div class="section-header">
+  <div class="section-icon" style="background:var(--u4-bg);">🛡️</div>
+  <div class="section-title">
+    <h2 style="color:var(--u4);">Unit 4 — IDS, IPS &amp; Firewalls</h2>
+    <p>All PYQ Questions from this unit</p>
+  </div>
+</div>
+
+<div class="card u4" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">📝</span>
+    <h3>Unit 4 — All Previous Year Questions <span class="marks">Short + Long</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <strong>Short Answer (2 marks):</strong>
+      <ul class="point-list">
+        <li>What is Intrusion Detection System? (May 2023, Multiple)</li>
+        <li>What are the characteristics of firewalls? (Jul 2022, Apr 2019)</li>
+        <li>What are Honeypots? (Multiple)</li>
+        <li>What are the limitations of firewalls? (May 2025-3250)</li>
+        <li>What is Network-Based IDS? (May 2025-3236)</li>
+        <li>What is Distributed Host-based IDS? (May 2025-3236)</li>
+        <li>What is Intrusion Prevention System (IPS)? (May 2025-3210)</li>
+      </ul>
+      <strong>Long Answer (7 marks):</strong>
+      <ul class="point-list">
+        <li>Explain significance of firewalls and their types. (Multiple)</li>
+        <li>What is a firewall? Explain different types of firewalls. (May 2023)</li>
+        <li>Explain Firewall Characteristics. (Apr 2024-3225)</li>
+        <li>Write about different firewall configurations. (Mar 2020)</li>
+        <li>Explain different types of IDS. (Nearly every paper)</li>
+        <li>Explain Intrusion Prevention Systems with example. (Multiple)</li>
+        <li>Explain Host-based Intrusion Detection Systems. (Jul 2022)</li>
+        <li>Explain Network-based intrusion-detection methods. (Jul 2022, Mar 2020)</li>
+        <li>Explain about Honeypots in detail. (Mar 2020, Jul 2022, Apr 2019)</li>
+        <li>Explain Software Security Issues. (May 2023, Jul 2022)</li>
+        <li>Explain Distributed Adaptive Intrusion Detection System. (07 BENG-3210)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="unit5"></div>
+<div class="section-header">
+  <div class="section-icon" style="background:var(--u5-bg);">💻</div>
+  <div class="section-title">
+    <h2 style="color:var(--u5);">Unit 5 — Buffer Overflow &amp; OS Security</h2>
+    <p>All PYQ Questions from this unit</p>
+  </div>
+</div>
+
+<div class="card u5" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">📝</span>
+    <h3>Unit 5 — All Previous Year Questions <span class="marks">Short + Long</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <strong>Short Answer (2 marks):</strong>
+      <ul class="point-list">
+        <li>What is Buffer Overflow attack? (May 2025-3236, Apr 2024)</li>
+        <li>What is operating system hardening? (Jul 2022)</li>
+        <li>What is Virtualization? (Apr 2024-3225)</li>
+        <li>What is virtualization security? (Mar 2020, Multiple)</li>
+        <li>What is Stack Overflow? (07 BENG-3210)</li>
+        <li>What is Windows Security? (May 2025-3236)</li>
+        <li>What is HTTPS? (May 2025-3236)</li>
+      </ul>
+      <strong>Long Answer (7 marks):</strong>
+      <ul class="point-list">
+        <li>Explain defending against buffer overflows. (Jul 2022, Mar 2020)</li>
+        <li>Countermeasures for buffer overflow attacks. (Older 3210)</li>
+        <li>Describe how buffer overflow attacks occur and defense strategies. (May 2025-3210)</li>
+        <li>Explain Windows security mechanism in detail. (Jul 2022)</li>
+        <li>Explain virtualization security and Windows security. (Jul 2022, Mar 2020)</li>
+        <li>Explain Linux/Unix Security in detail. (Multiple)</li>
+        <li>What is System Security Planning? Explain. (Apr 2024-3225)</li>
+        <li>What is Biometric authentication? Explain Iris Biometric System. (Multiple)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="unit6"></div>
+<div class="section-header">
+  <div class="section-icon" style="background:var(--u6-bg);">🔑</div>
+  <div class="section-title">
+    <h2 style="color:var(--u6);">Unit 6 — Symmetric Encryption</h2>
+    <p>All PYQ Questions from this unit</p>
+  </div>
+</div>
+
+<div class="card u6" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">📝</span>
+    <h3>Unit 6 — All Previous Year Questions <span class="marks">Short + Long</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <strong>Short Answer (2 marks):</strong>
+      <ul class="point-list">
+        <li>DES — write a short note. (May 2023)</li>
+        <li>DES vs AES — compare. (May 2025-3210)</li>
+        <li>What are stream ciphers? (Jul 2022, Apr 2019)</li>
+        <li>What are Cipher Block Modes of Operation? (Multiple)</li>
+        <li>What is RC4 encryption? (Apr 2024-3236)</li>
+        <li>What is the role of compression function in hash function? (May 2025-3250)</li>
+      </ul>
+      <strong>Long Answer (7 marks):</strong>
+      <ul class="point-list">
+        <li>Explain Cipher Block Modes of Operation. (May 2025-3236, May 2023)</li>
+        <li>Explain AES (Advanced Encryption Standard). (Multiple)</li>
+        <li>Explain DES algorithm. (May 2025-3236)</li>
+        <li>Discuss Secure Hash Functions. (Multiple)</li>
+        <li>Write short notes on Stream Ciphers / RC4. (Mar 2020, Apr 2019)</li>
+        <li>Explain Symmetric Encryption Principles in detail. (Multiple)</li>
+        <li>Explain differences between public-key encryption and digital signatures. (May 2025-3210)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="unit7"></div>
+<div class="section-header">
+  <div class="section-icon" style="background:var(--u7-bg);">🌐</div>
+  <div class="section-title">
+    <h2 style="color:var(--u7);">Unit 7 — Internet Security Protocols</h2>
+    <p>All PYQ Questions from this unit</p>
+  </div>
+</div>
+
+<div class="card u7" onclick="toggleCard(this)">
+  <div class="card-header">
+    <span class="card-emoji">📝</span>
+    <h3>Unit 7 — All Previous Year Questions <span class="marks">Short + Long</span></h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <strong>Short Answer (2 marks):</strong>
+      <ul class="point-list">
+        <li>Define Secure Socket Layer (SSL). (May 2023, Multiple)</li>
+        <li>What is Wireless LAN? (Apr 2024-3225)</li>
+        <li>What is X.509? (Multiple)</li>
+        <li>What is VPN? (May 2025-3210, Multiple)</li>
+        <li>What are security issues in cloud computing? (May 2025-3210)</li>
+        <li>What is HTTPS? (Multiple)</li>
+        <li>What is S/MIME? (May 2025-3236, May 2023)</li>
+        <li>What is PGP — Pretty Good Privacy? (May 2025-3250)</li>
+        <li>IPV4 and IPV6 — write short notes. (Apr 2024-3236)</li>
+        <li>What is IEEE 802.11? (Mar 2020)</li>
+        <li>What is Transport Layer Security (TLS)? (Multiple)</li>
+      </ul>
+      <strong>Long Answer (7 marks):</strong>
+      <ul class="point-list">
+        <li>Explain SSL in detail. (Multiple)</li>
+        <li>Explain SSL and TLS differences. (May 2025-3236, Apr 2024)</li>
+        <li>Discuss Secure Hypertext Transfer Protocol (HTTPS). (May 2025-3250)</li>
+        <li>Explain S/MIME functionality. (Mar 2020, May 2023)</li>
+        <li>List and explain PGP services and message generation with example. (May 2025-3250)</li>
+        <li>What is VPN? How does it enhance network security? (May 2025-3250)</li>
+        <li>Discuss X.509 Digital Certificate with neat diagram. (Multiple)</li>
+        <li>Write a detailed note on IEEE 802.11 wireless LAN security. (Mar 2020)</li>
+        <li>Explain IPv4 and IPv6 Security. (Multiple)</li>
+        <li>Explain challenges in wireless LAN security. (May 2025-3210)</li>
+        <li>Explain IP spoofing. (May 2025-3250)</li>
+        <li>Discuss encapsulating security payload protocol. (07-4221)</li>
+        <li>Discuss architecture of Virtual Private Network. (07-4221)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Key Patterns -->
+<div class="section-header">
+  <div class="section-icon" style="background:#fff9db;">🎯</div>
+  <div class="section-title">
+    <h2>Key Exam Patterns &amp; Strategy</h2>
+    <p>Based on analysis of 10 previous year papers</p>
+  </div>
+</div>
+
+<div class="card" onclick="toggleCard(this)" style="border:2.5px solid #e84118;">
+  <div class="card-header" style="border-left:5px solid #e84118;">
+    <span class="card-emoji">🎯</span>
+    <h3>What ALWAYS appears — Guaranteed Topics</h3>
+    <span class="expand-icon">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="answer">
+      <strong>Q1 Short Notes (ALWAYS one of these 7):</strong>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;">
+        <span class="tag tag-red">Digital Signature</span>
+        <span class="tag tag-red">Types of Attacks / Threats</span>
+        <span class="tag tag-red">Firewall (definition)</span>
+        <span class="tag tag-red">Malware / Zombie</span>
+        <span class="tag tag-orange">IDS or IPS</span>
+        <span class="tag tag-orange">Authentication type</span>
+        <span class="tag tag-orange">One encryption topic</span>
+      </div>
+
+      <strong>Q2–Q8 Long Questions (ALWAYS appear):</strong>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;">
+        <span class="tag tag-red">RSA Algorithm + Numerical</span>
+        <span class="tag tag-red">Firewalls (types/design)</span>
+        <span class="tag tag-red">Malware/Virus Types</span>
+        <span class="tag tag-red">IDS / IPS</span>
+        <span class="tag tag-orange">Access Control (DAC/MAC/RBAC)</span>
+        <span class="tag tag-orange">Buffer Overflow</span>
+        <span class="tag tag-orange">Kerberos</span>
+        <span class="tag tag-orange">SSL/TLS or S/MIME or PGP</span>
+        <span class="tag tag-blue">AES or DES</span>
+        <span class="tag tag-blue">Hash Functions / HMAC</span>
+        <span class="tag tag-blue">Database Security</span>
+      </div>
+
+      <div class="warn-box">Numerical RSA calculation appears in NEARLY EVERY PAPER. Practice the steps until you can do them automatically. Also practice Diffie-Hellman numerical.</div>
+
+      <strong>Topics NOT yet asked (possible new questions):</strong>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;">
+        <span class="tag tag-green">ElGamal Encryption</span>
+        <span class="tag tag-green">RIPEMD Hash Family</span>
+        <span class="tag tag-green">Specific SIEM Tools</span>
+        <span class="tag tag-green">Snort IDS Rules</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end container -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>🔐 CNS Exam Prep | Cryptography &amp; Network Security</p>
+  <p style="margin-top:6px;">Built from <span>10 Previous Year Papers (2006–2025)</span> | 07BENG-3250/3236/3225/3210</p>
+  <p style="margin-top:6px;font-size:12px;opacity:0.7;">Click any card to expand • Use navbar to jump to sections • 🔴 Tier 1 = Must Study</p>
+</div>
+
+<!-- Scroll to Top -->
+<button id="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+function toggleCard(card) {
+  if (event && event.target.tagName === 'A') return;
+  card.classList.toggle('open');
+}
+
+function goTo(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('top-btn');
+  if (window.scrollY > 400) btn.classList.add('visible');
+  else btn.classList.remove('visible');
+});
+
+function searchCards() {
+  const query = document.getElementById('searchInput').value.toLowerCase().trim();
+  const cards = document.querySelectorAll('.card');
+  cards.forEach(card => {
+    if (!query) {
+      card.classList.remove('hidden');
+      return;
+    }
+    const text = card.innerText.toLowerCase();
+    if (text.includes(query)) {
+      card.classList.remove('hidden');
+      if (query.length > 2) card.classList.add('open');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+}
+</script>
+</body>
+</html>
